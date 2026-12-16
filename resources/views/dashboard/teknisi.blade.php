@@ -54,7 +54,7 @@
                                         <td>{{ $tiket->nomor_tiket }}</td>
                                         <td>{{ $tiket->judul }}</td>
                                         <td>{{ $tiket->pelapor->user->name ?? '-' }}</td>
-                                        <td>{{ $tiket->kategori->nama ?? '-' }}</td>
+                                        <td>{{ $tiket->kategori->nama_kategori ?? '-' }}</td>
                                         <td>
                                             <span class="badge bg-{{ $tiket->status === 'selesai' ? 'success' : ($tiket->status === 'proses' ? 'warning' : 'secondary') }}">
                                                 {{ $tiket->status }}

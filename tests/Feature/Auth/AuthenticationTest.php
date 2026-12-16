@@ -17,9 +17,32 @@ class AuthenticationTest extends TestCase
         $response->assertStatus(200);
     }
 
+    public function test_authenticated_users_are_redirected_to_their_role_dashboard(): void
+    {
+        $dashboards = [
+            'admin' => 'admin.dashboard',
+            'teknisi' => 'teknisi.dashboard',
+            'pelapor' => 'pelapor.dashboard',
+        ];
+
+        foreach ($dashboards as $role => $dashboard) {
+            $user = User::factory()->create(['role' => $role]);
+
+            $this->actingAs($user)
+                ->get('/')
+                ->assertRedirect(route('login', absolute: false));
+
+            $this->get('/login')
+                ->assertRedirect(route('dashboard', absolute: false));
+
+            $this->get('/dashboard')
+                ->assertRedirect(route($dashboard, absolute: false));
+        }
+    }
+
     public function test_users_can_authenticate_using_the_login_screen(): void
     {
-        $user = User::factory()->create();
+        $user = User::factory()->create(['role' => 'admin']);
 
         $response = $this->post('/login', [
             'email' => $user->email,
@@ -27,7 +50,7 @@ class AuthenticationTest extends TestCase
         ]);
 
         $this->assertAuthenticated();
-        $response->assertRedirect(route('dashboard', absolute: false));
+        $response->assertRedirect(route('admin.dashboard', absolute: false));
     }
 
     public function test_users_can_not_authenticate_with_invalid_password(): void

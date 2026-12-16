@@ -36,7 +36,4 @@
         </div>
     </form>
 
-    <div class="text-center mt-3">
-        <p>Belum punya akun? <a href="{{ route('register') }}" class="text-decoration-none">Daftar</a></p>
-    </div>
 </x-guest-layout>

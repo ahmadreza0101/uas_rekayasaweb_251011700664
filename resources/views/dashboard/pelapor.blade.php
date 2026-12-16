@@ -35,7 +35,7 @@
             <div class="card">
                 <div class="card-header d-flex justify-content-between align-items-center">
                     <h5 class="mb-0">Tiket Saya</h5>
-                    <a href="#" class="btn btn-primary btn-sm">Buat Tiket Baru</a>
+                    <a href="{{ route('tiket.create') }}" class="btn btn-primary btn-sm">Buat Tiket Baru</a>
                 </div>
                 <div class="card-body">
                     <div class="table-responsive">
@@ -55,7 +55,7 @@
                                         <td>{{ $tiket->nomor_tiket }}</td>
                                         <td>{{ $tiket->judul }}</td>
                                         <td>{{ $tiket->teknisi->user->name ?? '-' }}</td>
-                                        <td>{{ $tiket->kategori->nama ?? '-' }}</td>
+                                        <td>{{ $tiket->kategori->nama_kategori ?? '-' }}</td>
                                         <td>
                                             <span class="badge bg-{{ $tiket->status === 'selesai' ? 'success' : ($tiket->status === 'proses' ? 'warning' : 'secondary') }}">
                                                 {{ $tiket->status }}
