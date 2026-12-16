@@ -28,6 +28,13 @@ composer install
 php artisan key:generate
 php artisan migrate:fresh --seed
 ```
+## Akun Uji Coba Login
+
+Password default untuk seluruh akun uji coba di bawah ini: `password123`
+
+- **admin:** `admin@helpdeskit.local`
+- **teknisi:** `teknisi1@helpdeskit.local`
+- **pelapor:** `pelapor1@helpdeskit.local`
 
 ## Dokumentasi & Riwayat Pengerjaan
 
