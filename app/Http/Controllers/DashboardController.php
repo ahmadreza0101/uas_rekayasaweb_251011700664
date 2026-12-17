@@ -24,7 +24,7 @@ class DashboardController extends Controller
     {
         $user = auth()->user();
         $teknisi = $user->teknisi;
-        $tiketSaya = Tiket::where('teknisi_id', $teknisi->id)->with(['pelapor', 'kategori'])->latest()->get();
+        $tiketSaya = Tiket::where('teknisi_id', $teknisi->id)->with(['pelapor.user', 'kategori'])->latest()->get();
         $tiketPending = Tiket::where('teknisi_id', $teknisi->id)->where('status', 'open')->count();
         $tiketProses = Tiket::where('teknisi_id', $teknisi->id)->where('status', 'proses')->count();
         $tiketSelesai = Tiket::where('teknisi_id', $teknisi->id)->where('status', 'selesai')->count();
@@ -36,7 +36,7 @@ class DashboardController extends Controller
     {
         $user = auth()->user();
         $pelapor = $user->pelapor;
-        $tiketSaya = Tiket::where('pelapor_id', $pelapor->id)->with(['teknisi', 'kategori'])->latest()->get();
+        $tiketSaya = Tiket::where('pelapor_id', $pelapor->id)->with(['teknisi.user', 'kategori'])->latest()->get();
         $tiketPending = Tiket::where('pelapor_id', $pelapor->id)->where('status', 'open')->count();
         $tiketProses = Tiket::where('pelapor_id', $pelapor->id)->where('status', 'proses')->count();
         $tiketSelesai = Tiket::where('pelapor_id', $pelapor->id)->where('status', 'selesai')->count();

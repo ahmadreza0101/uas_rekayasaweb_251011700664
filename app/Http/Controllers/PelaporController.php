@@ -6,6 +6,7 @@ use App\Models\Pelapor;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
 class PelaporController extends Controller
@@ -16,9 +17,9 @@ class PelaporController extends Controller
         $pelapor = Pelapor::with('user')
             ->when($search, function ($query) use ($search) {
                 return $query->whereHas('user', function ($q) use ($search) {
-                    $q->where('name', 'like', '%' . $search . '%')
-                        ->orWhere('email', 'like', '%' . $search . '%');
-                })->orWhere('divisi', 'like', '%' . $search . '%');
+                    $q->where('name', 'like', '%'.$search.'%')
+                        ->orWhere('email', 'like', '%'.$search.'%');
+                })->orWhere('divisi', 'like', '%'.$search.'%');
             })->paginate(10);
 
         return view('pelapor.index', compact('pelapor', 'search'));
@@ -52,31 +53,34 @@ class PelaporController extends Controller
             'no_telepon' => $request->no_telepon,
         ]);
 
-        return redirect()->route('pelapor.index')->with('success', 'Pelapor berhasil ditambahkan');
+        return redirect()->route('admin.pelapor.index')->with('success', 'Pelapor berhasil ditambahkan');
     }
 
     public function show(string $id): View
     {
         $pelapor = Pelapor::with('user')->findOrFail($id);
+
         return view('pelapor.show', compact('pelapor'));
     }
 
     public function edit(string $id): View
     {
         $pelapor = Pelapor::with('user')->findOrFail($id);
+
         return view('pelapor.edit', compact('pelapor'));
     }
 
     public function update(Request $request, string $id)
     {
+        $pelapor = Pelapor::findOrFail($id);
+
         $request->validate([
             'name' => 'required|string|max:255',
-            'email' => 'required|string|email|max:255|unique:users,email,' . $id . ',user_id',
+            'email' => ['required', 'string', 'email', 'max:255', Rule::unique('users', 'email')->ignore($pelapor->user_id)],
             'divisi' => 'nullable|string|max:255',
             'no_telepon' => 'nullable|string|max:20',
         ]);
 
-        $pelapor = Pelapor::findOrFail($id);
         $pelapor->update([
             'divisi' => $request->divisi,
             'no_telepon' => $request->no_telepon,
@@ -87,7 +91,7 @@ class PelaporController extends Controller
             'email' => $request->email,
         ]);
 
-        return redirect()->route('pelapor.index')->with('success', 'Pelapor berhasil diperbarui');
+        return redirect()->route('admin.pelapor.index')->with('success', 'Pelapor berhasil diperbarui');
     }
 
     public function destroy(string $id)
@@ -97,6 +101,6 @@ class PelaporController extends Controller
         $pelapor->delete();
         $user->delete();
 
-        return redirect()->route('pelapor.index')->with('success', 'Pelapor berhasil dihapus');
+        return redirect()->route('admin.pelapor.index')->with('success', 'Pelapor berhasil dihapus');
     }
 }

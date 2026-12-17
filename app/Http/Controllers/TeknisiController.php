@@ -6,6 +6,7 @@ use App\Models\Teknisi;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
 class TeknisiController extends Controller
@@ -16,9 +17,9 @@ class TeknisiController extends Controller
         $teknisi = Teknisi::with('user')
             ->when($search, function ($query) use ($search) {
                 return $query->whereHas('user', function ($q) use ($search) {
-                    $q->where('name', 'like', '%' . $search . '%')
-                        ->orWhere('email', 'like', '%' . $search . '%');
-                })->orWhere('kode_teknisi', 'like', '%' . $search . '%');
+                    $q->where('name', 'like', '%'.$search.'%')
+                        ->orWhere('email', 'like', '%'.$search.'%');
+                })->orWhere('kode_teknisi', 'like', '%'.$search.'%');
             })->paginate(10);
 
         return view('teknisi.index', compact('teknisi', 'search'));
@@ -54,32 +55,35 @@ class TeknisiController extends Controller
             'status_aktif' => $request->status_aktif ?? true,
         ]);
 
-        return redirect()->route('teknisi.index')->with('success', 'Teknisi berhasil ditambahkan');
+        return redirect()->route('admin.teknisi.index')->with('success', 'Teknisi berhasil ditambahkan');
     }
 
     public function show(string $id): View
     {
         $teknisi = Teknisi::with('user')->findOrFail($id);
+
         return view('teknisi.show', compact('teknisi'));
     }
 
     public function edit(string $id): View
     {
         $teknisi = Teknisi::with('user')->findOrFail($id);
+
         return view('teknisi.edit', compact('teknisi'));
     }
 
     public function update(Request $request, string $id)
     {
+        $teknisi = Teknisi::findOrFail($id);
+
         $request->validate([
             'name' => 'required|string|max:255',
-            'email' => 'required|string|email|max:255|unique:users,email,' . $id . ',user_id',
-            'kode_teknisi' => 'required|string|max:255|unique:teknisi,kode_teknisi,' . $id,
+            'email' => ['required', 'string', 'email', 'max:255', Rule::unique('users', 'email')->ignore($teknisi->user_id)],
+            'kode_teknisi' => 'required|string|max:255|unique:teknisi,kode_teknisi,'.$id,
             'spesialisasi' => 'nullable|string|max:255',
             'status_aktif' => 'boolean',
         ]);
 
-        $teknisi = Teknisi::findOrFail($id);
         $teknisi->update([
             'kode_teknisi' => $request->kode_teknisi,
             'spesialisasi' => $request->spesialisasi,
@@ -91,7 +95,7 @@ class TeknisiController extends Controller
             'email' => $request->email,
         ]);
 
-        return redirect()->route('teknisi.index')->with('success', 'Teknisi berhasil diperbarui');
+        return redirect()->route('admin.teknisi.index')->with('success', 'Teknisi berhasil diperbarui');
     }
 
     public function destroy(string $id)
@@ -101,6 +105,6 @@ class TeknisiController extends Controller
         $teknisi->delete();
         $user->delete();
 
-        return redirect()->route('teknisi.index')->with('success', 'Teknisi berhasil dihapus');
+        return redirect()->route('admin.teknisi.index')->with('success', 'Teknisi berhasil dihapus');
     }
 }
