@@ -60,3 +60,10 @@ Pemeriksaan dilakukan dengan meninjau `storage/logs/laravel.log`, memeriksa nama
 2. **Teknisi: simpan, ubah, atau hapus berakhir dengan galat 500.** Penyebabnya sama: controller memakai `teknisi.index`, padahal resource berada di grup route admin sebagai `admin.teknisi.index`. Ketiga redirect diperbaiki dan diuji melalui feature test CRUD.
 3. **Update pelapor dan teknisi menolak email yang tidak berubah.** Validasi `unique` sebelumnya mengabaikan ID profil dengan kolom `user_id`, bukan primary key akun pada tabel `users`, sehingga email milik akun sendiri terdeteksi sebagai duplikat. Validasi kini mengabaikan `user_id` profil sebagai primary key `users` dengan `Rule::unique()->ignore(...)`.
 4. **Query dashboard bertambah seiring jumlah tiket.** View dashboard membaca nama pada relasi bertingkat seperti `tiket->teknisi->user` atau `tiket->pelapor->user`, sementara controller hanya eager-load relasi profil. Akibatnya Laravel menjalankan query pengguna terpisah untuk setiap tiket. Controller kini eager-load `teknisi.user` dan `pelapor.user`; test mengawasi agar pemuatan user pada dashboard pelapor tetap satu query meski terdapat beberapa tiket.
+
+## Links & Deployment
+
+* **Repository GitHub:** https://github.com/ahmadreza0101/uas_rekayasaweb_251011700664
+* **Live Hosting:**  https://helpdeskit.azayaka.my.id
+
+
