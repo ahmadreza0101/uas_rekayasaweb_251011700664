@@ -64,6 +64,6 @@ Pemeriksaan dilakukan dengan meninjau `storage/logs/laravel.log`, memeriksa nama
 ## Links & Deployment
 
 * **Repository GitHub:** https://github.com/ahmadreza0101/uas_rekayasaweb_251011700664
-* **Live Hosting:**  https://helpdeskit.azayaka.my.id
+* **Live Hosting:**  https://upmhelpdeskit.up.railway.app
 
 
