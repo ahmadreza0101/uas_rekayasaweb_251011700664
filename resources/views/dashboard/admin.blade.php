@@ -45,6 +45,7 @@
                     <h5 class="mb-0">Tiket Terbaru</h5>
                 </div>
                 <div class="card-body">
+                    <div id="tickets-error" class="alert alert-danger" role="alert" hidden></div>
                     <div class="table-responsive">
                         <table class="table table-striped">
                             <thead>
@@ -57,25 +58,13 @@
                                     <th>Status</th>
                                 </tr>
                             </thead>
-                            <tbody>
-                                @forelse($tiketTerbaru as $tiket)
-                                    <tr>
-                                        <td>{{ $tiket->nomor_tiket }}</td>
-                                        <td>{{ $tiket->judul }}</td>
-                                        <td>{{ $tiket->pelapor->user->name ?? '-' }}</td>
-                                        <td>{{ $tiket->teknisi->user->name ?? '-' }}</td>
-                                        <td>{{ $tiket->kategori->nama_kategori ?? '-' }}</td>
-                                        <td>
-                                            <span class="badge bg-{{ $tiket->status === 'selesai' ? 'success' : ($tiket->status === 'proses' ? 'warning' : 'secondary') }}">
-                                                {{ $tiket->status }}
-                                            </span>
-                                        </td>
-                                    </tr>
-                                @empty
-                                    <tr>
-                                        <td colspan="6" class="text-center">Tidak ada data tiket</td>
-                                    </tr>
-                                @endforelse
+                            <tbody id="tickets-table-body">
+                                <tr id="tickets-loading">
+                                    <td colspan="6" class="text-center">
+                                        <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+                                        Memuat tiket terbaru...
+                                    </td>
+                                </tr>
                             </tbody>
                         </table>
                     </div>
@@ -83,4 +72,85 @@
             </div>
         </div>
     </div>
+    <script>
+        const ticketsEndpoint = @json(route('api.v1.tickets.index', ['per_page' => 5]));
+        const ticketsBody = document.getElementById('tickets-table-body');
+        const ticketsLoading = document.getElementById('tickets-loading');
+        const ticketsError = document.getElementById('tickets-error');
+
+        const renderTickets = (tickets) => {
+            ticketsBody.replaceChildren();
+
+            if (tickets.length === 0) {
+                const row = document.createElement('tr');
+                const cell = document.createElement('td');
+                cell.colSpan = 6;
+                cell.className = 'text-center';
+                cell.textContent = 'Tidak ada data tiket';
+                row.append(cell);
+                ticketsBody.append(row);
+                return;
+            }
+
+            tickets.forEach((ticket) => {
+                const row = document.createElement('tr');
+                const values = [
+                    ticket.nomor_tiket,
+                    ticket.judul,
+                    ticket.pelapor?.nama ?? '-',
+                    ticket.teknisi?.nama ?? '-',
+                    ticket.kategori?.nama ?? '-'
+                ];
+
+                values.forEach((value) => {
+                    const cell = document.createElement('td');
+                    cell.textContent = value;
+                    row.append(cell);
+                });
+
+                const statusCell = document.createElement('td');
+                const badge = document.createElement('span');
+                const statusClasses = {
+                    open: 'secondary',
+                    proses: 'warning',
+                    selesai: 'success',
+                    ditutup: 'dark'
+                };
+                badge.className = `badge bg-${statusClasses[ticket.status] ?? 'secondary'}`;
+                badge.textContent = ticket.status;
+                statusCell.append(badge);
+                row.append(statusCell);
+                ticketsBody.append(row);
+            });
+        };
+
+        const loadTickets = async () => {
+            ticketsError.hidden = true;
+
+            try {
+                const response = await fetch(ticketsEndpoint, {
+                    headers: {
+                        Accept: 'application/json'
+                    },
+                    credentials: 'same-origin'
+                });
+                const payload = await response.json();
+
+                if (!response.ok || !payload.success) {
+                    throw new Error(payload.message || 'Tiket terbaru gagal dimuat.');
+                }
+
+                renderTickets(payload.data);
+            } catch (error) {
+                ticketsError.textContent = error instanceof Error
+                    ? error.message
+                    : 'Tiket terbaru gagal dimuat.';
+                ticketsError.hidden = false;
+            } finally {
+                ticketsLoading.hidden = true;
+            }
+        };
+
+        loadTickets();
+    </script>
 </x-app-layout>

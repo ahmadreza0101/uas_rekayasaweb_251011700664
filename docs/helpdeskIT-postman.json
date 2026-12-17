@@ -1,0 +1,536 @@
+{
+  "info": {
+    "_postman_id": "dfe4b25c-7b6f-4f3e-b203-f8c37a1d0001",
+    "name": "HelpDeskIT-postman",
+    "description": "RESTful API HelpDeskIT.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Daftar tiket dengan pagination",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Cookie",
+            "value": "{{sessionCookie}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/tickets?per_page=5&page=1"
+      },
+      "response": [
+        {
+          "name": "200 - Daftar tiket",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/tickets?per_page=5&page=1"
+          },
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"success\": true,\n  \"message\": \"Daftar tiket berhasil dimuat.\",\n  \"data\": [\n    {\n      \"id\": 1,\n      \"nomor_tiket\": \"TKT-2026-0001\",\n      \"judul\": \"Koneksi VPN ke server akuntansi terputus\",\n      \"deskripsi\": \"Sejak pagi VPN sering disconnect saat mengunggah laporan bulanan.\",\n      \"prioritas\": \"tinggi\",\n      \"status\": \"proses\",\n      \"kategori\": {\n        \"id\": 1,\n        \"nama\": \"Jaringan & Internet\"\n      },\n      \"pelapor\": {\n        \"id\": 1,\n        \"nama\": \"Nadia Keuangan\"\n      },\n      \"teknisi\": {\n        \"id\": 1,\n        \"nama\": \"Rizky Jaringan\"\n      },\n      \"lampiran_tersedia\": false,\n      \"created_at\": \"2026-12-17T03:00:00.000000Z\"\n    }\n  ],\n  \"links\": {\n    \"first\": \"http://localhost/api/v1/tickets?page=1\",\n    \"last\": \"http://localhost/api/v1/tickets?page=1\",\n    \"prev\": null,\n    \"next\": null\n  },\n  \"meta\": {\n    \"current_page\": 1,\n    \"from\": 1,\n    \"last_page\": 1,\n    \"path\": \"http://localhost/api/v1/tickets\",\n    \"per_page\": 5,\n    \"to\": 1,\n    \"total\": 1\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "Cari tiket dengan filter status",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Cookie",
+            "value": "{{sessionCookie}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/tickets?search=VPN&status=proses&prioritas=tinggi&per_page=10"
+      },
+      "response": [
+        {
+          "name": "200 - Hasil filter",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/tickets?search=VPN&status=proses&prioritas=tinggi&per_page=10"
+          },
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"success\": true,\n  \"message\": \"Daftar tiket berhasil dimuat.\",\n  \"data\": [\n    {\n      \"id\": 1,\n      \"nomor_tiket\": \"TKT-2026-0001\",\n      \"judul\": \"Koneksi VPN ke server akuntansi terputus\",\n      \"deskripsi\": \"Sejak pagi VPN sering disconnect saat mengunggah laporan bulanan.\",\n      \"prioritas\": \"tinggi\",\n      \"status\": \"proses\",\n      \"kategori\": {\n        \"id\": 1,\n        \"nama\": \"Jaringan & Internet\"\n      },\n      \"pelapor\": {\n        \"id\": 1,\n        \"nama\": \"Nadia Keuangan\"\n      },\n      \"teknisi\": {\n        \"id\": 1,\n        \"nama\": \"Rizky Jaringan\"\n      },\n      \"lampiran_tersedia\": false,\n      \"created_at\": \"2026-12-17T03:00:00.000000Z\"\n    }\n  ],\n  \"links\": {\n    \"first\": \"http://localhost/api/v1/tickets?page=1\",\n    \"last\": \"http://localhost/api/v1/tickets?page=1\",\n    \"prev\": null,\n    \"next\": null\n  },\n  \"meta\": {\n    \"current_page\": 1,\n    \"from\": 1,\n    \"last_page\": 1,\n    \"path\": \"http://localhost/api/v1/tickets\",\n    \"per_page\": 10,\n    \"to\": 1,\n    \"total\": 1\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "Detail tiket",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Cookie",
+            "value": "{{sessionCookie}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/tickets/{{ticketId}}"
+      },
+      "response": [
+        {
+          "name": "200 - Detail tiket",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/tickets/{{ticketId}}"
+          },
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"success\": true,\n  \"message\": \"Detail tiket berhasil dimuat.\",\n  \"data\": {\n    \"id\": 1,\n    \"nomor_tiket\": \"TKT-2026-0001\",\n    \"judul\": \"Koneksi VPN ke server akuntansi terputus\",\n    \"deskripsi\": \"Sejak pagi VPN sering disconnect saat mengunggah laporan bulanan.\",\n    \"prioritas\": \"tinggi\",\n    \"status\": \"proses\",\n    \"kategori\": {\n      \"id\": 1,\n      \"nama\": \"Jaringan & Internet\"\n    },\n    \"pelapor\": {\n      \"id\": 1,\n      \"nama\": \"Nadia Keuangan\"\n    },\n    \"teknisi\": {\n      \"id\": 1,\n      \"nama\": \"Rizky Jaringan\"\n    },\n    \"lampiran_tersedia\": false,\n    \"created_at\": \"2026-12-17T03:00:00.000000Z\"\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "Buat tiket",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Cookie",
+            "value": "{{sessionCookie}}"
+          },
+          {
+            "key": "X-CSRF-TOKEN",
+            "value": "{{csrfToken}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"pelapor_id\": \"{{reporterId}}\",\n  \"teknisi_id\": \"{{technicianId}}\",\n  \"judul\": \"Laptop tidak dapat terhubung ke Wi-Fi\",\n  \"deskripsi\": \"Laptop kantor tidak dapat menemukan jaringan Wi-Fi kantor.\",\n  \"kategori_id\": \"{{categoryId}}\",\n  \"prioritas\": \"tinggi\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{baseUrl}}/api/v1/tickets"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Tiket berhasil dibuat', function () {",
+              "  const payload = pm.response.json();",
+              "  pm.response.to.have.status(201);",
+              "  pm.expect(payload.success).to.eql(true);",
+              "  pm.collectionVariables.set('ticketId', String(payload.data.id));",
+              "});"
+            ]
+          }
+        }
+      ],
+      "response": [
+        {
+          "name": "201 - Tiket dibuat",
+          "originalRequest": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/tickets"
+          },
+          "status": "Created",
+          "code": 201,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"success\": true,\n  \"message\": \"Tiket berhasil dibuat.\",\n  \"data\": {\n    \"id\": 1,\n    \"nomor_tiket\": \"TKT-20261217-AB12CD34\",\n    \"judul\": \"Laptop tidak dapat terhubung ke Wi-Fi\",\n    \"deskripsi\": \"Laptop kantor tidak dapat menemukan jaringan Wi-Fi kantor.\",\n    \"prioritas\": \"tinggi\",\n    \"status\": \"open\",\n    \"kategori\": {\n      \"id\": 1,\n      \"nama\": \"Jaringan & Internet\"\n    },\n    \"pelapor\": {\n      \"id\": 1,\n      \"nama\": \"Nadia Keuangan\"\n    },\n    \"teknisi\": {\n      \"id\": 1,\n      \"nama\": \"Rizky Jaringan\"\n    },\n    \"lampiran_tersedia\": false,\n    \"created_at\": \"2026-12-17T03:00:00.000000Z\"\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "Ubah tiket",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Cookie",
+            "value": "{{sessionCookie}}"
+          },
+          {
+            "key": "X-CSRF-TOKEN",
+            "value": "{{csrfToken}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"prioritas\": \"sedang\",\n  \"judul\": \"Laptop kantor tidak dapat terhubung ke Wi-Fi\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{baseUrl}}/api/v1/tickets/{{ticketId}}"
+      },
+      "response": [
+        {
+          "name": "200 - Tiket diperbarui",
+          "originalRequest": {
+            "method": "PATCH",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/tickets/{{ticketId}}"
+          },
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"success\": true,\n  \"message\": \"Tiket berhasil diperbarui.\",\n  \"data\": {\n    \"id\": 1,\n    \"nomor_tiket\": \"TKT-2026-0001\",\n    \"judul\": \"Laptop kantor tidak dapat terhubung ke Wi-Fi\",\n    \"deskripsi\": \"Sejak pagi VPN sering disconnect saat mengunggah laporan bulanan.\",\n    \"prioritas\": \"sedang\",\n    \"status\": \"proses\",\n    \"kategori\": {\n      \"id\": 1,\n      \"nama\": \"Jaringan & Internet\"\n    },\n    \"pelapor\": {\n      \"id\": 1,\n      \"nama\": \"Nadia Keuangan\"\n    },\n    \"teknisi\": {\n      \"id\": 1,\n      \"nama\": \"Rizky Jaringan\"\n    },\n    \"lampiran_tersedia\": false,\n    \"created_at\": \"2026-12-17T03:00:00.000000Z\"\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "Transisi status tiket",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Cookie",
+            "value": "{{technicianSessionCookie}}"
+          },
+          {
+            "key": "X-CSRF-TOKEN",
+            "value": "{{technicianCsrfToken}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"proses\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{baseUrl}}/api/v1/tickets/{{ticketId}}/transition"
+      },
+      "response": [
+        {
+          "name": "200 - Status tiket berubah",
+          "originalRequest": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/tickets/{{ticketId}}/transition"
+          },
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"success\": true,\n  \"message\": \"Status tiket berhasil diperbarui.\",\n  \"data\": {\n    \"id\": 4,\n    \"nomor_tiket\": \"TKT-20261217-AB12CD34\",\n    \"judul\": \"Laptop tidak dapat terhubung ke Wi-Fi\",\n    \"deskripsi\": \"Laptop kantor tidak dapat menemukan jaringan Wi-Fi kantor.\",\n    \"prioritas\": \"tinggi\",\n    \"status\": \"proses\",\n    \"kategori\": {\n      \"id\": 1,\n      \"nama\": \"Jaringan & Internet\"\n    },\n    \"pelapor\": {\n      \"id\": 1,\n      \"nama\": \"Nadia Keuangan\"\n    },\n    \"teknisi\": {\n      \"id\": 1,\n      \"nama\": \"Rizky Jaringan\"\n    },\n    \"lampiran_tersedia\": false,\n    \"created_at\": \"2026-12-17T03:00:00.000000Z\"\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "Transisi status tidak valid",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Cookie",
+            "value": "{{technicianSessionCookie}}"
+          },
+          {
+            "key": "X-CSRF-TOKEN",
+            "value": "{{technicianCsrfToken}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"open\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{baseUrl}}/api/v1/tickets/{{ticketId}}/transition"
+      },
+      "response": [
+        {
+          "name": "422 - Transisi ditolak",
+          "originalRequest": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/tickets/{{ticketId}}/transition"
+          },
+          "status": "Unprocessable Entity",
+          "code": 422,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"success\": false,\n  \"message\": \"Validasi gagal.\",\n  \"data\": {\n    \"errors\": {\n      \"status\": [\n        \"The selected status is invalid.\"\n      ]\n    }\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "Hapus tiket",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Cookie",
+            "value": "{{sessionCookie}}"
+          },
+          {
+            "key": "X-CSRF-TOKEN",
+            "value": "{{csrfToken}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/tickets/{{ticketId}}"
+      },
+      "response": [
+        {
+          "name": "200 - Tiket dihapus",
+          "originalRequest": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/tickets/{{ticketId}}"
+          },
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"success\": true,\n  \"message\": \"Tiket berhasil dihapus.\",\n  \"data\": {\n    \"id\": 4\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "Akses detail tiket yang tidak tersedia",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Cookie",
+            "value": "{{sessionCookie}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/tickets/999999"
+      },
+      "response": [
+        {
+          "name": "404 - Tiket tidak ditemukan",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/tickets/999999"
+          },
+          "status": "Not Found",
+          "code": 404,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"success\": false,\n  \"message\": \"Data tidak ditemukan.\",\n  \"data\": null\n}"
+        }
+      ]
+    },
+    {
+      "name": "Akses tanpa sesi login",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/tickets"
+      },
+      "response": [
+        {
+          "name": "401 - Autentikasi diperlukan",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/tickets"
+          },
+          "status": "Unauthorized",
+          "code": 401,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"success\": false,\n  \"message\": \"Autentikasi diperlukan.\",\n  \"data\": null\n}"
+        }
+      ]
+    },
+    {
+      "name": "Akses tiket milik pengguna lain",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Cookie",
+            "value": "{{reporterSessionCookie}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/tickets/{{otherTicketId}}"
+      },
+      "response": [
+        {
+          "name": "403 - Akses ditolak",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/tickets/{{otherTicketId}}"
+          },
+          "status": "Forbidden",
+          "code": 403,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"success\": false,\n  \"message\": \"Akses ditolak.\",\n  \"data\": null\n}"
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:8000"
+    },
+    {
+      "key": "sessionCookie",
+      "value": "helpdeskit_session=replace-with-session-value"
+    },
+    {
+      "key": "csrfToken",
+      "value": "replace-with-csrf-token"
+    },
+    {
+      "key": "technicianSessionCookie",
+      "value": "helpdeskit_session=replace-with-technician-session-value"
+    },
+    {
+      "key": "technicianCsrfToken",
+      "value": "replace-with-technician-csrf-token"
+    },
+    {
+     "key": "reporterSessionCookie",
+     "value": "helpdeskit_session=replace-with-reporter-session-value"
+    },
+    {
+      "key": "ticketId",
+      "value": "1"
+    },
+    {
+      "key": "otherTicketId",
+      "value": "1"
+    },
+    {
+      "key": "reporterId",
+      "value": "1"
+    },
+    {
+      "key": "technicianId",
+      "value": "1"
+    },
+    {
+      "key": "categoryId",
+      "value": "1"
+    }
+  ]
+}

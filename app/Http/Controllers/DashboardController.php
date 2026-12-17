@@ -3,12 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Models\KategoriTiket;
-use App\Models\KomentarTiket;
 use App\Models\Pelapor;
-use App\Models\Tiket;
 use App\Models\Teknisi;
-use App\Models\User;
-use Illuminate\Http\Request;
+use App\Models\Tiket;
 use Illuminate\View\View;
 
 class DashboardController extends Controller
@@ -19,9 +16,8 @@ class DashboardController extends Controller
         $totalTeknisi = Teknisi::count();
         $totalPelapor = Pelapor::count();
         $totalKategori = KategoriTiket::count();
-        $tiketTerbaru = Tiket::with(['pelapor', 'teknisi', 'kategori'])->latest()->take(5)->get();
 
-        return view('dashboard.admin', compact('totalTiket', 'totalTeknisi', 'totalPelapor', 'totalKategori', 'tiketTerbaru'));
+        return view('dashboard.admin', compact('totalTiket', 'totalTeknisi', 'totalPelapor', 'totalKategori'));
     }
 
     public function teknisiDashboard(): View

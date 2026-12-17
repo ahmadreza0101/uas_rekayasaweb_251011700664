@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\KategoriTiket;
+use App\Models\KomentarTiket;
 use App\Models\Pelapor;
 use App\Models\Teknisi;
 use App\Models\Tiket;
@@ -15,6 +16,40 @@ use Tests\TestCase;
 class TiketWorkflowTest extends TestCase
 {
     use RefreshDatabase;
+
+    public function test_ticket_page_displays_comment_content(): void
+    {
+        $user = User::factory()->create(['role' => 'pelapor']);
+        $pelapor = Pelapor::create([
+            'user_id' => $user->id,
+            'divisi' => 'IT',
+        ]);
+        $kategori = KategoriTiket::create([
+            'kode_kategori' => 'KAT-COM',
+            'nama_kategori' => 'Komentar',
+        ]);
+        $tiket = Tiket::create([
+            'nomor_tiket' => 'TKT-COMMENT-001',
+            'pelapor_id' => $pelapor->id,
+            'kategori_id' => $kategori->id,
+            'judul' => 'Gangguan jaringan',
+            'deskripsi' => 'Koneksi terputus.',
+            'prioritas' => 'sedang',
+            'status' => 'open',
+        ]);
+        $comment = 'Sedang dilakukan pengecekan koneksi.';
+
+        KomentarTiket::create([
+            'tiket_id' => $tiket->id,
+            'user_id' => $user->id,
+            'isi_komentar' => $comment,
+        ]);
+
+        $this->actingAs($user)
+            ->get(route('tiket.show', $tiket))
+            ->assertOk()
+            ->assertSeeText($comment);
+    }
 
     public function test_reporter_can_view_an_image_attachment_on_the_ticket_page(): void
     {

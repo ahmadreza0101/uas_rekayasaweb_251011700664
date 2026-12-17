@@ -109,7 +109,7 @@
                         <strong>{{ $komentar->user->name }}</strong>
                         <small class="text-muted">{{ $komentar->created_at->format('d M Y H:i') }}</small>
                     </div>
-                    <p class="mb-0 mt-2">{{ $komentar->isi }}</p>
+                    <p class="mb-0 mt-2">{{ $komentar->isi_komentar }}</p>
                 </div>
             @empty
                 <p class="text-muted">Belum ada komentar.</p>
